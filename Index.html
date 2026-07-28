@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Syiar QRIS RUN 2026 - Instagram Post</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #1e40af 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #1f2937;
+    overflow-x: hidden;
+  }
+
+  /* Background decorative shapes */
+  .bg-shapes {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(40px);
+    opacity: 0.4;
+    animation: float 25s infinite ease-in-out;
+  }
+  .shape:nth-child(1) {
+    width: 300px; height: 300px;
+    background: #fbbf24;
+    top: 10%; left: -100px;
+  }
+  .shape:nth-child(2) {
+    width: 250px; height: 250px;
+    background: #ec4899;
+    bottom: 10%; right: -80px;
+    animation-duration: 30s;
+    animation-delay: -5s;
+  }
+  .shape:nth-child(3) {
+    width: 200px; height: 200px;
+    background: #06b6d4;
+    top: 50%; left: 50%;
+    animation-duration: 35s;
+    animation-delay: -10s;
+  }
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(50px, -80px) scale(1.1); }
+    66% { transform: translate(-30px, 50px) scale(0.95); }
+  }
+
+  .phone-frame {
+    position: relative;
+    width: 100%;
+    max-width: 470px;
+    background: #fff;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 25px 70px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.1);
+    z-index: 10;
+  }
+
+  /* Header */
+  .post-header {
+    display: flex;
+    align-items: center;
+    padding: 14px 16px;
+  }
+  .profile-pic {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1e40af, #3b82f6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 800;
+    font-size: 14px;
+    margin-right: 12px;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .profile-pic::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, #fbbf24, #ec4899, #8b5cf6, #06b6d4, #fbbf24);
+    z-index: -1;
+  }
+  .profile-info { flex: 1; min-width: 0; }
+  .username {
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .verified {
+    color: #3897f6;
+    font-size: 12px;
+  }
+  .location {
+    font-size: 12px;
+    color: #6b7280;
+  }
+  .more-options {
+    cursor: pointer;
+    color: #4b5563;
+    font-size: 18px;
+    padding: 4px 8px;
+  }
+
+  /* Post Image / Promotional Content */
+  .post-image {
+    width: 100%;
+    aspect-ratio: 4/5;
+    background:
+      radial-gradient(circle at 80% 20%, rgba(251, 191, 36, 0.4) 0%, transparent 50%),
+      radial-gradient(circle at 20% 80%, rgba(244, 63, 94, 0.35) 0%, transparent 50%),
+      linear-gradient(135deg, #0c4a6e 0%, #1e3a8a 40%, #4c1d95 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 25px 22px;
+    user-select: none;
+  }
+
+  /* Animated running track lines */
+  .track-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(90deg, transparent 49.5%, rgba(255,255,255,0.06) 49.5%, rgba(255,255,255,0.06) 50.5%, transparent 50.5%),
+      linear-gradient(transparent 49.5%, rgba(255,255,255,0.04) 49.5%, rgba(255,255,255,0.04) 50.5%, transparent 50.5%);
+    background-size: 60px 60px;
+    animation: trackMove 20s linear infinite;
+    pointer-events: none;
+  }
+  @keyframes trackMove {
+    from { background-position: 0 0; }
+    to { background-position: 60px 60px; }
+  }
+
+  .event-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 7px 14px;
+    border-radius: 100px;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.25);
+    width: fit-content;
+    position: relative;
+    z-index: 2;
+  }
+  .event-badge .dot {
+    width: 6px;
+    height: 6px;
+    background: #fbbf24;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #fbbf24;
+    animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.6); opacity: 0.6; }
+  }
+
+  .event-title-block {
+    position: relative;
+    z-index: 2;
+    margin-top: 12px;
+  }
+  .event-title {
+    font-family: 'Bebas Neue', sans-serif;
+    color: white;
+    font-size: 62px;
+    line-height: 0.88;
+    letter-spacing: 2px;
+    text-shadow: 0 4px 25px rgba(0,0,0,0.4);
+  }
+  .event-title .highlight {
+    color: #fbbf24;
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .event-subtitle {
+    color: white;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 38px;
+    letter-spacing: 5px;
+    line-height: 1;
+    margin-top: 6px;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+  .event-tagline {
+    color: rgba(255,255,255,0.85);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    margin-top: 8px;
+    text-transform: uppercase;
+  }
+
+  .event-info-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .info-card {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.18);
+  }
+  .info-card.wide { grid-column: span 2; }
+  .info-label {
+    font-size: 9px;
+    color: rgba(255,255,255,0.75);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .info-value {
+    font-size: 16px;
+    color: white;
+    font-weight: 800;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 1px;
+  }
+  .info-value.price {
+    font-size: 26px;
+  }
+  .info-value .currency {
+    font-size: 13px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    color: rgba(255,255,255,0.85);
+  }
+  .info-value .per {
+    font-size: 10px;
+    color: #fbbf24;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.5px;
+    margin-left: 8px;
+  }
+
+  /* Items showcase */
+  .items-showcase {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    position: relative;
+    z-index: 2;
+    margin-top: 14px;
+  }
+  .item-card {
+    flex: 1;
+    background: rgba(255,255,255,0.97);
+    padding: 10px 12px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+  }
+  .item-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .item-icon.tshirt {
+    background: linear-gradient(135deg, #1e40af, #3b82f6);
+  }
+  .item-icon.medal {
+    background: linear-gradient(135deg, #f59e0b, #fbbf24);
+  }
+  .item-icon.ebib {
+    background: linear-gradient(135deg, #db2777, #ec4899);
+  }
+  .item-text {
+    font-size: 11px;
+    font-weight: 800;
+    color: #1f2937;
+    line-height: 1;
+  }
+  .item-sub {
+    font-size: 9px;
+    color: #6b7280;
+    margin-top: 2px;
+  }
+
+  /* QR Section */
+  .qr-section {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    padding: 10px;
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+    margin-top: 14px;
+  }
+  .qr-code {
+    width: 64px;
+    height: 64px;
+    background: white;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+  .qr-info { flex: 1; min-width: 0; }
+  .qr-title {
+    font-size: 11px;
+    font-weight: 800;
+    color: #1e3a8a;
+    margin-bottom: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .qr-link {
+    font-size: 9px;
+    color: #6b7280;
+    word-break: break-all;
+    font-weight: 500;
+  }
+  .scan-btn {
+    background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+    color: white;
+    border: none;
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: transform 0.2s, box-shadow 0.2s;
+    flex-shrink: 0;
+  }
+  .scan-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(59, 130, 246, 0.4);
+  }
+
+  /* Location strip */
+  .location-strip {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 12px;
+    background: rgba(0,0,0,0.25);
+    padding: 8px 12px;
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .location-strip i { color: #fbbf24; }
+  .divider { opacity: 0.4; }
+
+  /* Action bar */
+  .action-bar {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px 4px;
+  }
+  .action-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 22px;
+    margin-right: 14px;
+    color: #1f2937;
+    padding: 4px;
+    transition: transform 0.2s;
+  }
+  .action-btn:hover { transform: scale(1.15); }
+  .action-btn.liked {
+    color: #f43f5e;
+    animation: likePop 0.45s ease;
+  }
+  @keyframes likePop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.4); }
+    100% { transform: scale(1); }
+  }
+  .bookmark-btn { margin-left: auto; margin-right: 0; }
+  .bookmark-btn.active { color: #1f2937; }
+
+  .likes {
+    padding: 6px 16px 2px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .caption {
+    padding: 4px 16px 6px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .caption .username-inline {
+    font-weight: 700;
+    margin-right: 6px;
+  }
+  .hashtag {
+    color: #2563eb;
+    cursor: pointer;
+    font-weight: 500;
+  }
+  .hashtag:hover { text-decoration: underline; }
+
+  .comments {
+    padding: 0 16px;
+    font-size: 13px;
+    color: #4b5563;
+  }
+  .comment { margin-bottom: 2px; line-height: 1.5; }
+  .comment .username-inline {
+    font-weight: 700;
+    color: #1f2937;
+    margin-right: 6px;
+  }
+
+  .view-comments {
+    padding: 6px 16px 2px;
+    font-size: 12px;
+    color: #9ca3af;
+    cursor: pointer;
+    font-weight: 500;
+  }
+  .view-comments:hover { color: #6b7280; }
+
+  .post-date {
+    padding: 8px 16px 14px;
+    font-size: 10px;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+  }
+
+  .add-comment {
+    display: flex;
+    align-items: center;
+    padding: 10px 16px;
+    border-top: 1px solid #f3f4f6;
+  }
+  .add-comment input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 13px;
+    font-family: 'Inter', sans-serif;
+    color: #1f2937;
+    background: none;
+  }
+  .add-comment input::placeholder { color: #9ca3af; }
+  .post-btn {
+    background: none;
+    border: none;
+    color: #3897f6;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    opacity: 0.4;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .post-btn.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .post-btn.active:hover { color: #1d4ed8; }
+
+  /* Heart float animation */
+  .heart-animation {
+    position: fixed;
+    pointer-events: none;
+    color: #f43f5e;
+    font-size: 80px;
+    opacity: 0;
+    animation: heartFloat 1s ease-out forwards;
+    z-index: 9999;
+    text-shadow: 0 0 20px rgba(244, 63, 94, 0.5);
+  }
+  @keyframes heartFloat {
+    0% { opacity: 0; transform: scale(0) rotate(-15deg); }
+    20% { opacity: 1; transform: scale(1.2) rotate(5deg); }
+    100% { opacity: 0; transform: scale(1.6) rotate(15deg) translateY(-60px); }
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(120px);
+    background: rgba(17, 24, 39, 0.95);
+    color: white;
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 1000;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+  }
+  .toast i { color: #fbbf24; }
+
+  ::-webkit-scrollbar { width: 0; height: 0; }
+
+  @media (max-width: 480px) {
+    body { padding: 0; background: #fff; }
+    .phone-frame { border-radius: 0; max-width: 100%; }
+    .bg-shapes { display: none; }
+  }
+</style>
+</head>
+<body>
+  <!-- Background animated shapes -->
+  <div class="bg-shapes">
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+  </div>
+
+  <div class="phone-frame">
+    <!-- Header -->
+    <div class="post-header">
+      <div class="profile-pic">BI</div>
+      <div class="profile-info">
+        <div class="username">
+          bank_indonesia_kediri
+          <i class="fas fa-check-circle verified"></i>
+        </div>
+        <div class="location">Kediri, Jawa Timur</div>
+      </div>
+      <i class="fas fa-ellipsis-h more-options" onclick="showToast('Opsi lainnya', 'fa-ellipsis-h')"></i>
+    </div>
+
+    <!-- Promotional Image Content -->
+    <div class="post-image" id="postImage">
+      <div class="track-lines"></div>
+
+      <div class="event-badge">
+        <span class="dot"></span>
+        Event Resmi Bank Indonesia
+      </div>
+
+      <div class="event-title-block">
+        <div class="event-title">SYIAR<br><span class="highlight">QRIS</span> RUN</div>
+        <div class="event-subtitle">2026</div>
+        <div class="event-tagline">Lari Bersama · Literasi Keuangan Digital</div>
+      </div>
+
+      <div class="event-info-grid">
+        <div class="info-card">
+          <div class="info-label"><i class="far fa-calendar"></i> Tanggal Event</div>
+          <div class="info-value">16 AGT 2026</div>
+        </div>
+        <div class="info-card">
+          <div class="info-label"><i class="fas fa-hourglass-half"></i> Tutut Daftar</div>
+          <div class="info-value">31 JUL 2026</div>
+        </div>
+        <div class="info-card wide">
+          <div class="info-label"><i class="fas fa-ticket-alt"></i> Biaya Pendaftaran</div>
+          <div class="info-value price">
+            <span class="currency">Rp</span>81.000<span class="per">/ PESERTA</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="items-showcase">
+        <div class="item-card">
+          <div class="item-icon tshirt"><i class="fas fa-tshirt"></i></div>
+          <div>
+            <div class="item-text">T-Shirt</div>
+            <div class="item-sub">Official</div>
+          </div>
+        </div>
+        <div class="item-card">
+          <div class="item-icon medal"><i class="fas fa-medal"></i></div>
+          <div>
+            <div class="item-text">Medali</div>
+            <div class="item-sub">Finisher</div>
+          </div>
+        </div>
+        <div class="item-card">
+          <div class="item-icon ebib"><i class="fas fa-id-badge"></i></div>
+          <div>
+            <div class="item-text">E-Bib</div>
+            <div class="item-sub">Digital</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="qr-section">
+        <svg class="qr-code" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <rect width="100" height="100" fill="white"/>
+          <g fill="#1f2937">
+            <!-- Finder patterns -->
+            <rect x="5" y="5" width="20" height="20"/>
+            <rect x="10" y="10" width="10" height="10" fill="white"/>
+            <rect x="13" y="13" width="4" height="4"/>
+            <rect x="75" y="5" width="20" height="20"/>
+            <rect x="80" y="10" width="10" height="10" fill="white"/>
+            <rect x="83" y="13" width="4" height="4"/>
+            <rect x="5" y="75" width="20" height="20"/>
+            <rect x="10" y="80" width="10" height="10" fill="white"/>
+            <rect x="13" y="83" width="4" height="4"/>
+            <!-- Data pattern -->
+            <rect x="30" y="5" width="3" height="3"/><rect x="36" y="5" width="3" height="3"/>
+            <rect x="42" y="5" width="3" height="3"/><rect x="54" y="5" width="3" height="3"/>
+            <rect x="60" y="5" width="3" height="3"/><rect x="66" y="5" width="3" height="3"/>
+            <rect x="30" y="11" width="3" height="3"/><rect x="42" y="11" width="3" height="3"/>
+            <rect x="48" y="11" width="3" height="3"/><rect x="60" y="11" width="3" height="3"/>
+            <rect x="36" y="17" width="3" height="3"/><rect x="48" y="17" width="3" height="3"/>
+            <rect x="54" y="17" width="3" height="3"/><rect x="66" y="17" width="3" height="3"/>
+            <rect x="5" y="30" width="3" height="3"/><rect x="17" y="30" width="3" height="3"/>
+            <rect x="23" y="30" width="3" height="3"/><rect x="30" y="30" width="3" height="3"/>
+            <rect x="42" y="30" width="3" height="3"/><rect x="54" y="30" width="3" height="3"/>
+            <rect x="66" y="30" width="3" height="3"/><rect x="78" y="30" width="3" height="3"/>
+            <rect x="84" y="30" width="3" height="3"/><rect x="90" y="30" width="3" height="3"/>
+            <rect x="11" y="36" width="3" height="3"/><rect x="23" y="36" width="3" height="3"/>
+            <rect x="36" y="36" width="3" height="3"/><rect x="48" y="36" width="3" height="3"/>
+            <rect x="60" y="36" width="3" height="3"/><rect x="72" y="36" width="3" height="3"/>
+            <rect x="90" y="36" width="3" height="3"/>
+            <rect x="5" y="42" width="3" height="3"/><rect x="17" y="42" width="3" height="3"/>
+            <rect x="30" y="42" width="3" height="3"/><rect x="42" y="42" width="3" height="3"/>
+            <rect x="54" y="42" width="3" height="3"/><rect x="66" y="42" width="3" height="3"/>
+            <rect x="84" y="42" width="3" height="3"/>
+            <rect x="11" y="48" width="3" height="3"/><rect x="23" y="48" width="3" height="3"/>
+            <rect x="36" y="48" width="3" height="3"/><rect x="48" y="48" width="3" height="3"/>
+            <rect x="60" y="48" width="3" height="3"/><rect x="72" y="48" width="3" height="3"/>
+            <rect x="78" y="48" width="3" height="3"/><rect x="90" y="48" width="3" height="3"/>
+            <rect x="5" y="54" width="3" height="3"/><rect x="17" y="54" width="3" height="3"/>
+            <rect x="30" y="54" width="3" height="3"/><rect x="42" y="54" width="3" height="3"/>
+            <rect x="54" y="54" width="3" height="3"/><rect x="66" y="54" width="3" height="3"/>
+            <rect x="84" y="54" width="3" height="3"/>
+            <rect x="11" y="60" width="3" height="3"/><rect x="23" y="60" width="3" height="3"/>
+            <rect x="36" y="60" width="3" height="3"/><rect x="48" y="60" width="3" height="3"/>
+            <rect x="60" y="60" width="3" height="3"/><rect x="72" y="60" width="3" height="3"/>
+            <rect x="90" y="60" width="3" height="3"/>
+            <rect x="5" y="66" width="3" height="3"/><rect x="17" y="66" width="3" height="3"/>
+            <rect x="30" y="66" width="3" height="3"/><rect x="42" y="66" width="3" height="3"/>
+            <rect x="54" y="66" width="3" height="3"/><rect x="78" y="66" width="3" height="3"/>
+            <rect x="84" y="66" width="3" height="3"/>
+            <rect x="30" y="72" width="3" height="3"/><rect x="42" y="72" width="3" height="3"/>
+            <rect x="48" y="72" width="3" height="3"/><rect x="60" y="72" width="3" height="3"/>
+            <rect x="72" y="72" width="3" height="3"/><rect x="78" y="72" width="3" height="3"/>
+            <rect x="36" y="78" width="3" height="3"/><rect x="54" y="78" width="3" height="3"/>
+            <rect x="66" y="78" width="3" height="3"/><rect x="84" y="78" width="3" height="3"/>
+            <rect x="30" y="84" width="3" height="3"/><rect x="42" y="84" width="3" height="3"/>
+            <rect x="60" y="84" width="3" height="3"/><rect x="72" y="84" width="3" height="3"/>
+            <rect x="90" y="84" width="3" height="3"/>
+            <rect x="36" y="90" width="3" height="3"/><rect x="48" y="90" width="3" height="3"/>
+            <rect x="66" y="90" width="3" height="3"/><rect x="78" y="90" width="3" height="3"/>
+          </g>
+        </svg>
+        <div class="qr-info">
+          <div class="qr-title">Scan untuk Daftar</div>
+          <div class="qr-link">qrisrun2026.bankindonesia-kediri.go.id</div>
+        </div>
+        <button class="scan-btn" onclick="showToast('Membuka halaman pendaftaran...', 'fa-external-link-alt')">Daftar</button>
+      </div>
+
+      <div class="location-strip">
+        <i class="fas fa-map-marker-alt"></i>
+        Kediri Town Square
+        <span class="divider">•</span>
+        <i class="fas fa-running"></i>
+        5K / 10K / Fun Run
+      </div>
+    </div>
+
+    <!-- Action Bar -->
+    <div class="action-bar">
+      <button class="action-btn" id="likeBtn" onclick="toggleLike()" aria-label="Like">
+        <i class="far fa-heart" id="likeIcon"></i>
+      </button>
+      <button class="action-btn" onclick="focusComment()" aria-label="Comment">
+        <i class="far fa-comment"></i>
+      </button>
+      <button class="action-btn" onclick="showToast('Link telah disalin ke clipboard', 'fa-link')" aria-label="Share">
+        <i class="far fa-paper-plane"></i>
+      </button>
+      <button class="action-btn bookmark-btn" id="bookmarkBtn" onclick="toggleBookmark()" aria-label="Bookmark">
+        <i class="far fa-bookmark" id="bookmarkIcon"></i>
+      </button>
+    </div>
+
+    <div class="likes" id="likesCount">1.490 suka</div>
+
+    <div class="caption">
+      <span class="username-inline">bank_indonesia_kediri</span>
+      Sahabat QRIS, bersiap berlari bersama dalam Syiar QRIS RUN 2026! 🏃‍♂️💨 Mari tingkatkan literasi keuangan digital dan gerakkan ekonomi Kediri bersama QRIS.
+      <br><br>
+      <span class="hashtag">#SyiarQRISRUN2026</span>
+      <span class="hashtag">#QRISBI</span>
+      <span class="hashtag">#BankIndonesiaKediri</span>
+      <span class="hashtag">#LariBarengBI</span>
+      <span class="hashtag">#KediriTownSquare</span>
+    </div>
+
+    <div class="comments">
+      <div class="comment">
+        <span class="username-inline">runner_kediri</span>
+        Wajib ikut nih! 🔥
+      </div>
+      <div class="comment">
+        <span class="username-inline">qris_nusantara</span>
+        Ditunggu event-nya, semoga sukses! 🙌
+      </div>
+    </div>
+
+    <div class="view-comments" onclick="showToast('Memuat 320 komentar...', 'fa-comment')">Lihat semua 320 komentar</div>
+
+    <div class="post-date">29 Juli 2026</div>
+
+    <div class="add-comment">
+      <input type="text" id="commentInput" placeholder="Tambahkan komentar..." oninput="togglePostBtn()">
+      <button class="post-btn" id="postBtn" onclick="postComment()">Kirim</button>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast">
+    <i class="fas fa-info-circle"></i>
+    <span id="toastText">Notifikasi</span>
+  </div>
+
+  <script>
+    let liked = false;
+    let bookmarked = false;
+    let likeCount = 1490;
+
+    function toggleLike() {
+      const btn = document.getElementById('likeBtn');
+      const icon = document.getElementById('likeIcon');
+      const likesCountEl = document.getElementById('likesCount');
+
+      liked = !liked;
+
+      if (liked) {
+        icon.classList.replace('far', 'fas');
+        btn.classList.add('liked');
+        likeCount++;
+        likesCountEl.textContent = likeCount.toLocaleString('id-ID') + ' suka';
+        createHeartAnimation();
+      } else {
+        icon.classList.replace('fas', 'far');
+        btn.classList.remove('liked');
+        likeCount--;
+        likesCountEl.textContent = likeCount.toLocaleString('id-ID') + ' suka';
+      }
+    }
+
+    function toggleBookmark() {
+      const btn = document.getElementById('bookmarkBtn');
+      const icon = document.getElementById('bookmarkIcon');
+
+      bookmarked = !bookmarked;
+
+      if (bookmarked) {
+        icon.classList.replace('far', 'fas');
+        btn.classList.add('active');
+        showToast('Disimpan ke koleksi', 'fa-bookmark');
+      } else {
+        icon.classList.replace('fas', 'far');
+        btn.classList.remove('active');
+        showToast('Dihapus dari koleksi', 'fa-bookmark');
+      }
+    }
+
+    function createHeartAnimation(x, y) {
+      const heart = document.createElement('div');
+      heart.className = 'heart-animation';
+      heart.innerHTML = '<i class="fas fa-heart"></i>';
+
+      if (x && y) {
+        heart.style.left = (x - 40) + 'px';
+        heart.style.top = (y - 40) + 'px';
+      } else {
+        const btn = document.getElementById('likeBtn');
+        const rect = btn.getBoundingClientRect();
+        heart.style.left = (rect.left + rect.width/2 - 40) + 'px';
+        heart.style.top = (rect.top + rect.height/2 - 40) + 'px';
+      }
+
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 1000);
+    }
+
+    function showToast(message, iconClass) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toastText');
+      const toastIcon = toast.querySelector('i');
+
+      toastText.textContent = message;
+      toastIcon.className = 'fas ' + (iconClass || 'fa-info-circle');
+
+      toast.classList.add('show');
+      clearTimeout(window.toastTimeout);
+      window.toastTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2200);
+    }
+
+    function togglePostBtn() {
+      const input = document.getElementById('commentInput');
+      const postBtn = document.getElementById('postBtn');
+      if (input.value.trim()) {
+        postBtn.classList.add('active');
+      } else {
+        postBtn.classList.remove('active');
+      }
+    }
+
+    function postComment() {
+      const input = document.getElementById('commentInput');
+      const text = input.value.trim();
+      if (text) {
+        showToast('Komentar terkirim: "' + text + '"', 'fa-comment');
+        input.value = '';
+        document.getElementById('postBtn').classList.remove('active');
+      }
+    }
+
+    function focusComment() {
+      document.getElementById('commentInput').focus();
+    }
+
+    // Double tap to like
+    const postImage = document.getElementById('postImage');
+    let lastTap = 0;
+    postImage.addEventListener('click', (e) => {
+      const now = Date.now();
+      if (now - lastTap < 350) {
+        if (!liked) {
+          toggleLike();
+        }
+        createHeartAnimation(e.clientX, e.clientY);
+      }
+      lastTap = now;
+    });
+
+    // Enter key to post comment
+    document.getElementById('commentInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        postComment();
+      }
+    });
+
+    // Welcome toast
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        showToast('Selamat datang! Klik 2x pada poster untuk like', 'fa-hand-pointer');
+      }, 800);
+    });
+  </script>
+</body>
+</html>
